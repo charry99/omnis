@@ -7,12 +7,12 @@ if(process.env.OMNIS_ADMIN_EMAIL&&process.env.OMNIS_ADMIN_PASSWORD){try{createUs
 const send=(res,code,obj)=>{res.writeHead(code,{'content-type':'application/json','x-content-type-options':'nosniff'});res.end(JSON.stringify(obj))};
 const body=req=>new Promise(r=>{let d='';req.on('data',c=>{d+=c;if(d.length>65536)req.destroy()});req.on('end',()=>{try{r(JSON.parse(d||'{}'))}catch{r({})}})});
 const allow=rateLimiter(120,60000);
-const cookie=req=>Object.fromEntries((req.headers.cookie||'').split(';').map(x=>x.trim().split('=').map(decodeURIComponent)).filter(x=>x[0]));
+const cookie=req=>{const out={};for(const part of (req.headers.cookie||'').split(';')){const i=part.indexOf('=');if(i<0)continue;const k=part.slice(0,i).trim();try{out[k]=decodeURIComponent(part.slice(i+1).trim())}catch{return {}}}return out};
 const token=req=>(req.headers.authorization||'').replace('Bearer ','')||cookie(req).omnis_session||'';
 export const sessionCookie=(t,prod=process.env.NODE_ENV==='production')=>`omnis_session=${encodeURIComponent(t)}; HttpOnly; Path=/; SameSite=Lax; Max-Age=86400${prod?'; Secure':''}`;
 export const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://x'); if(url.pathname.startsWith('/api/')&&!allow(req.socket.remoteAddress||'local'))return send(res,429,{error:'rate_limited'});
- if(req.method==='POST'&&req.headers.origin&&req.headers.host&&new URL(req.headers.origin).host!==req.headers.host)return send(res,403,{error:'origin_failed'});
+ if(req.method==='POST'&&req.headers.origin){try{if(!req.headers.host||new URL(req.headers.origin).host!==req.headers.host)return send(res,403,{error:'origin_failed'})}catch{return send(res,403,{error:'origin_failed'})}}
  if(req.method==='POST'&&cookie(req).omnis_session&&!['/api/auth/login','/api/auth/register'].includes(url.pathname)&&!verifyCsrf(cookie(req).omnis_session,req.headers['x-csrf-token']||''))return send(res,403,{error:'csrf_failed'});
  if(url.pathname==='/api/auth/logout'&&req.method==='POST'){const u=authUser(db,token(req));if(u)revokeSessions(db,u);res.setHeader('set-cookie','omnis_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0');return send(res,200,{logged_out:true})}
  if(url.pathname==='/api/health')return send(res,200,{service:'OMNIS',phase:1,status:'ok',data_class:'REAL',audit_valid:verifyAudit(db),components:health(db),time:new Date().toISOString()});
