@@ -1,1 +1,123 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>OMNIS</title><style>body{margin:0;background:#020617;color:#e0faff;font-family:system-ui}hero{display:block;padding:8vh 6vw;background:linear-gradient(#02061788,#020617),url(/assets/omnis-global-network.jpg) center/cover;min-height:70vh}h1{font-size:clamp(3rem,9vw,7rem);letter-spacing:.18em;color:#67e8f9}.card{margin:2rem 6vw;padding:1.5rem;border:1px solid #164e63;border-radius:16px;background:#082f49aa}small{color:#facc15}</style><hero><small>PHASE 1 CORE FOUNDATION</small><h1>OMNIS</h1><p>Global Intelligence & Autonomous Resilience Network</p><p id=h>Checking real system health…</p></hero><section class=card><h2>Evidence first</h2><p>Real, simulated, and unavailable data stay separate. No fabricated metrics.</p></section><script>fetch('/api/health').then(r=>r.json()).then(d=>h.textContent='Status: '+d.status+' · Audit valid: '+d.audit_valid+' · '+d.time).catch(()=>h.textContent='Health unavailable')</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="OMNIS connects owner-authorized digital projects with evidence-led monitoring, risk intelligence and controlled response planning.">
+<title>OMNIS | Global Intelligence & Autonomous Resilience Network</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0c1b2d;--panel2:#10243a;--line:#1d3852;--text:#e8f1fb;--muted:#91a7bd;--cyan:#67e8f9;--blue:#60a5fa;--green:#86efac;--amber:#fcd34d;--red:#fca5a5;--radius:18px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#12304b 0,transparent 38%),var(--bg);color:var(--text);line-height:1.6}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:10;background:#07111fe8;backdrop-filter:blur(18px);border-bottom:1px solid #1d385288}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2em}.mark{width:34px;height:34px;border:1px solid #67e8f988;border-radius:11px;display:grid;place-items:center;color:var(--cyan);font-size:18px;background:#67e8f911}.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--cyan)}.button{border:1px solid #67e8f966;background:#67e8f914;color:var(--cyan);padding:11px 17px;border-radius:11px;font-weight:700;cursor:pointer;transition:.2s}.button:hover{background:#67e8f926;transform:translateY(-1px)}.button.primary{background:var(--cyan);color:#06202a;border-color:var(--cyan)}.button.secondary{background:transparent;color:var(--text);border-color:var(--line)}.button:disabled{opacity:.5;cursor:not-allowed;transform:none}.hero{padding:96px 0 76px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #67e8f91c;border-radius:50%;right:-140px;top:10px;box-shadow:0 0 0 45px #67e8f908,0 0 0 100px #67e8f905;pointer-events:none}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:.1em;margin:22px 0 18px}.hero h1 span{color:var(--cyan)}.lead{font-size:clamp(17px,2vw,21px);color:#b6c9dc;max-width:700px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.status-strip{display:flex;align-items:center;gap:12px;margin-top:46px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px #fcd34d66}.section{padding:66px 0}.section-head{max-width:720px;margin-bottom:28px}.section h2{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:10px 0}.sub{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#10243a,#0a1929);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}.card .num{color:var(--cyan);font-size:12px;letter-spacing:.16em;font-weight:800}.card h3{margin:12px 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.console{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:start}.form-stack{display:grid;gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;padding:12px 13px;background:#071522;border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #67e8f91c}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.message{font-size:13px;color:var(--muted);min-height:22px}.message.error{color:var(--red)}.message.success{color:var(--green)}.hidden{display:none!important}.project-list{display:grid;gap:10px;margin-top:16px}.project{padding:15px;border:1px solid var(--line);border-radius:12px;background:#071522}.project strong{display:block}.project small{color:var(--muted)}.project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{display:inline-flex;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px}.health-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.health-item{padding:17px;background:#071522;border:1px solid var(--line);border-radius:13px}.health-item strong{display:block;font-size:18px}.health-item span{color:var(--muted);font-size:12px}.footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.notice{border-left:3px solid var(--amber);padding:12px 15px;background:#fcd34d0b;color:#c7d4e2;font-size:13px;border-radius:0 10px 10px 0}.mobile{display:none}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}.console{grid-template-columns:1fr}.hero{padding:72px 0 54px}.navlinks{gap:14px}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.nav{height:66px}.navlinks{display:none}.mobile{display:inline-flex}.grid,.health-grid{grid-template-columns:1fr}.hero h1{letter-spacing:.06em}.section{padding:48px 0}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#home" aria-label="OMNIS home"><span class="mark">O</span><span>OMNIS</span></a><nav class="navlinks" aria-label="Main navigation"><a href="#network">Network</a><a href="#capabilities">Capabilities</a><a href="#health">System health</a><a href="#console">Console</a></nav><a class="button mobile" href="#console">Open console</a><a class="button" href="#console">Access console</a></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="eyebrow">Global Intelligence & Autonomous Resilience Network</div><h1>SEE THE<br><span>WHOLE SYSTEM.</span></h1><p class="lead">Connect owner-authorized digital projects. Track evidence, monitor service health, map shared dependencies and coordinate controlled response workflows.</p><div class="hero-actions"><a class="button primary" href="#console">Open project console</a><a class="button secondary" href="#capabilities">Explore capabilities</a></div><div class="status-strip"><span class="dot" id="health-dot"></span><span id="health-summary" role="status" aria-live="polite">Checking live API health…</span></div></div></section>
+<section class="section" id="network"><div class="wrap"><div class="section-head"><div class="eyebrow">Evidence-led intelligence</div><h2>One operational view across your digital footprint.</h2><p class="sub">OMNIS organizes registered assets and verified observations. It keeps real, simulated and unavailable information clearly separated.</p></div><div class="grid"><article class="card"><div class="num">01 / IDENTITY</div><h3>Digital DNA</h3><p>Record project assets and create versioned snapshots with change history.</p></article><article class="card"><div class="num">02 / EVIDENCE</div><h3>Evidence records</h3><p>Attach source-aware records and integrity hashes to project activity.</p></article><article class="card"><div class="num">03 / DEPENDENCIES</div><h3>Cross-project graph</h3><p>Map owner-registered shared assets and review possible cascading exposure.</p></article></div></div></section>
+<section class="section" id="capabilities"><div class="wrap"><div class="section-head"><div class="eyebrow">Core capabilities</div><h2>Observe. Understand. Approve.</h2><p class="sub">Sensitive actions stay behind explicit human approval. Recovery execution and external integrations remain disabled where not verified.</p></div><div class="grid"><article class="card"><div class="num">MONITOR</div><h3>Service scanning</h3><p>Run authorized HTTP checks through the pinned outbound transport.</p></article><article class="card"><div class="num">ASSESS</div><h3>Risk intelligence</h3><p>Review transparent rule-based findings and clearly labeled inferences.</p></article><article class="card"><div class="num">COORDINATE</div><h3>Agent approvals</h3><p>Register bounded agent capabilities and require approval for sensitive tasks.</p></article><article class="card"><div class="num">RECOVER</div><h3>Rescue planning</h3><p>Prepare documented response plans. Automated destructive execution is disabled.</p></article><article class="card"><div class="num">VERIFY</div><h3>Trust records</h3><p>Inspect evidence hashes and attestations with signer limitations disclosed.</p></article><article class="card"><div class="num">GOVERN</div><h3>Human authority</h3><p>Keep financial, deployment, credential and destructive actions under human control.</p></article></div></div></section>
+<section class="section" id="health"><div class="wrap"><div class="section-head"><div class="eyebrow">Live status</div><h2>System health, from the API.</h2><p class="sub">Values below appear only when the connected API returns them. No demo metrics are inserted.</p></div><div class="card"><div class="health-grid"><div class="health-item"><strong id="api-status">Checking</strong><span>API status</span></div><div class="health-item"><strong id="audit-status">Unknown</strong><span>Audit chain</span></div><div class="health-item"><strong id="api-time">Not available</strong><span>Last response time</span></div></div><p class="message" id="health-detail" aria-live="polite">Waiting for API response.</p></div></div></section>
+<section class="section" id="console"><div class="wrap"><div class="section-head"><div class="eyebrow">Owner workspace</div><h2>Project console</h2><p class="sub">Sign in to manage your registered projects. Your session uses the server's HttpOnly cookie and CSRF protection.</p></div><div class="console"><div class="card"><div id="auth-panel"><h3>Sign in or create an account</h3><div class="form-stack"><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" maxlength="254" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="12" required></div><div class="row"><button class="button primary" id="login-btn" type="button">Sign in</button><button class="button secondary" id="register-btn" type="button">Create account</button></div><p class="message" id="auth-message" role="status" aria-live="polite"></p></div></div><div id="account-panel" class="hidden"><div class="eyebrow">Authenticated</div><h3 id="account-label">Your workspace</h3><p class="sub">Manage owner-authorized projects and create evidence snapshots.</p><button class="button secondary" id="logout-btn" type="button">Sign out</button><div class="field" style="margin-top:18px"><label for="org-name">Organization name</label><input id="org-name" maxlength="100" placeholder="Your organization"></div><button class="button" id="org-btn" type="button">Create organization</button><p class="message" id="org-message" role="status"></p><div class="field"><label for="project-name">Project name</label><input id="project-name" maxlength="100" placeholder="Project name"></div><div class="field"><label for="criticality">Criticality</label><select id="criticality"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div><button class="button primary" id="project-btn" type="button">Create project</button><p class="message" id="project-message" role="status"></p></div></div><div class="card"><div class="row" style="align-items:center;justify-content:space-between"><div><div class="eyebrow">Registered assets</div><h3 style="margin:5px 0">Your projects</h3></div><button class="button secondary" id="refresh-btn" type="button">Refresh</button></div><div id="projects" class="project-list"><p class="message">Sign in to load your projects.</p></div><div id="asset-panel" class="hidden"><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>Add project asset</h3><div class="field"><label for="asset-kind">Asset type</label><select id="asset-kind"><option value="repo">Repository</option><option value="domain">Domain</option><option value="contract">Contract</option><option value="api">API</option><option value="social">Social account</option><option value="wallet_readonly">Read-only wallet</option><option value="rpc">RPC endpoint</option><option value="service">Service</option><option value="infrastructure">Infrastructure</option><option value="integration">Integration</option><option value="agent">Agent</option></select></div><div class="field"><label for="asset-value">Asset reference</label><input id="asset-value" maxlength="500" placeholder="Public URL, address or identifier"></div><div class="row"><button class="button" id="asset-btn" type="button">Add asset</button><button class="button secondary" id="dna-btn" type="button">Create DNA snapshot</button></div><p class="message" id="asset-message" role="status"></p></div></div></div><p class="notice" style="margin-top:18px">RC1 is for controlled internal testing. PostgreSQL, email delivery, external security audit, live TLS/socket verification and production signer vault remain unverified or unavailable. Do not enter secrets, seed phrases or private keys.</p></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>OMNIS · Global Intelligence & Autonomous Resilience Network</span><span>RC1 · Internal testing baseline · No production-readiness claim</span></div></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let csrf = sessionStorage.getItem('omnis_csrf') || '';
+  let selectedProject = '';
+  let orgId = sessionStorage.getItem('omnis_org') || '';
+  const setMessage = (id, text, kind='') => { const el=$(id); el.textContent=text; el.className='message'+(kind?' '+kind:''); };
+  async function api(path, options={}) {
+    const headers = new Headers(options.headers || {});
+    if(options.body) headers.set('content-type','application/json');
+    if(csrf && options.method && options.method !== 'GET') headers.set('x-csrf-token',csrf);
+    const response = await fetch(path,{...options,headers,credentials:'same-origin'});
+    const data = await response.json().catch(()=>({error:'invalid_server_response'}));
+    if(!response.ok) throw new Error(data.error || 'request_failed_'+response.status);
+    return data;
+  }
+  async function loadHealth(){
+    try{
+      const d=await api('/api/health');
+      $('api-status').textContent=d.status || 'Unknown';
+      $('audit-status').textContent=d.audit_valid===true?'Valid':d.audit_valid===false?'Invalid':'Unavailable';
+      $('api-time').textContent=d.time?new Date(d.time).toLocaleTimeString():'Not supplied';
+      $('health-summary').textContent='API reachable · '+(d.status||'status unknown');
+      $('health-detail').textContent='Data class: '+(d.data_class||'UNAVAILABLE')+' · Component details are provided by the API.';
+      $('health-dot').style.background=d.status==='ok'?'var(--green)':'var(--amber)';
+    }catch(e){
+      $('api-status').textContent='Unavailable';$('audit-status').textContent='Unknown';$('api-time').textContent='Not available';
+      $('health-summary').textContent='API unavailable · live status not verified';
+      $('health-detail').textContent='The API did not return a valid health response. '+e.message;
+      $('health-dot').style.background='var(--red)';
+    }
+  }
+  function showAccount(user){
+    $('auth-panel').classList.add('hidden');$('account-panel').classList.remove('hidden');$('asset-panel').classList.remove('hidden');
+    $('account-label').textContent=user.email || 'Authenticated workspace';
+  }
+  function showSignedOut(){
+    $('auth-panel').classList.remove('hidden');$('account-panel').classList.add('hidden');$('asset-panel').classList.add('hidden');
+    $('projects').replaceChildren(Object.assign(document.createElement('p'),{className:'message',textContent:'Sign in to load your projects.'}));
+  }
+  async function loadProjects(){
+    try{
+      const projects=await api('/api/projects');
+      const list=$('projects');list.replaceChildren();
+      if(!projects.length){list.append(Object.assign(document.createElement('p'),{className:'message',textContent:'No projects registered yet.'}));return;}
+      for(const p of projects){
+        const item=document.createElement('article');item.className='project';
+        const title=document.createElement('strong');title.textContent=p.name;
+        const meta=document.createElement('small');meta.textContent='Criticality: '+p.criticality+' · '+p.data_class+' · '+p.id;
+        const actions=document.createElement('div');actions.className='project-actions';
+        const choose=document.createElement('button');choose.className='button secondary';choose.type='button';choose.textContent='Manage assets';choose.addEventListener('click',()=>{selectedProject=p.id;$('asset-panel').scrollIntoView({behavior:'smooth',block:'center'});setMessage('asset-message','Selected '+p.name,'success');});
+        actions.append(choose);item.append(title,meta,actions);list.append(item);
+      }
+    }catch(e){setMessage('project-message','Could not load projects: '+e.message,'error');}
+  }
+  $('login-btn').addEventListener('click',async()=>{
+    setMessage('auth-message','Signing in…');
+    try{const d=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('password').value})});csrf=d.csrf_token||'';if(csrf)sessionStorage.setItem('omnis_csrf',csrf);showAccount(d.user);await loadProjects();setMessage('auth-message','Signed in.','success');}
+    catch(e){setMessage('auth-message',e.message,'error');}
+  });
+  $('register-btn').addEventListener('click',async()=>{
+    setMessage('auth-message','Creating account…');
+    try{await api('/api/auth/register',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('password').value})});setMessage('auth-message','Account created. Sign in with your new credentials.','success');}
+    catch(e){setMessage('auth-message',e.message,'error');}
+  });
+  $('logout-btn').addEventListener('click',async()=>{
+    try{await api('/api/auth/logout',{method:'POST',body:'{}'});}catch(e){}
+    csrf='';sessionStorage.removeItem('omnis_csrf');sessionStorage.removeItem('omnis_org');orgId='';showSignedOut();
+  });
+  $('org-btn').addEventListener('click',async()=>{
+    try{const d=await api('/api/orgs',{method:'POST',body:JSON.stringify({name:$('org-name').value})});orgId=d.id;sessionStorage.setItem('omnis_org',orgId);setMessage('org-message','Organization created.','success');}
+    catch(e){setMessage('org-message',e.message,'error');}
+  });
+  $('project-btn').addEventListener('click',async()=>{
+    if(!orgId){setMessage('project-message','Create an organization first.','error');return;}
+    try{await api('/api/projects',{method:'POST',body:JSON.stringify({org_id:orgId,name:$('project-name').value,criticality:$('criticality').value})});setMessage('project-message','Project created.','success');await loadProjects();}
+    catch(e){setMessage('project-message',e.message,'error');}
+  });
+  $('asset-btn').addEventListener('click',async()=>{
+    if(!selectedProject){setMessage('asset-message','Select a project first.','error');return;}
+    try{await api('/api/projects/'+encodeURIComponent(selectedProject)+'/assets',{method:'POST',body:JSON.stringify({kind:$('asset-kind').value,value:$('asset-value').value})});setMessage('asset-message','Asset registered.','success');$('asset-value').value='';}
+    catch(e){setMessage('asset-message',e.message,'error');}
+  });
+  $('dna-btn').addEventListener('click',async()=>{
+    if(!selectedProject){setMessage('asset-message','Select a project first.','error');return;}
+    try{const d=await api('/api/projects/'+encodeURIComponent(selectedProject)+'/dna',{method:'POST',body:'{}'});setMessage('asset-message','DNA snapshot created. Version '+d.version+' · '+d.dna_hash,'success');}
+    catch(e){setMessage('asset-message',e.message,'error');}
+  });
+  $('refresh-btn').addEventListener('click',loadProjects);
+  async function restoreSession(){
+    try{const user=await api('/api/me');showAccount(user);await loadProjects();}
+    catch(e){showSignedOut();}
+  }
+  loadHealth();restoreSession();
+})();
+</script>
+</body>
+</html>
