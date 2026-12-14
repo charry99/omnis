@@ -1,0 +1,3 @@
+import crypto from 'node:crypto';
+export function encryptPrivateKey(pem,passphrase){const salt=crypto.randomBytes(16),iv=crypto.randomBytes(12),key=crypto.scryptSync(passphrase,salt,32);const c=crypto.createCipheriv('aes-256-gcm',key,iv);const enc=Buffer.concat([c.update(pem,'utf8'),c.final()]);return{salt:salt.toString('hex'),iv:iv.toString('hex'),tag:c.getAuthTag().toString('hex'),data:enc.toString('hex'),algorithm:'aes-256-gcm+scrypt'}}
+export function decryptPrivateKey(v,passphrase){const key=crypto.scryptSync(passphrase,Buffer.from(v.salt,'hex'),32);const d=crypto.createDecipheriv('aes-256-gcm',key,Buffer.from(v.iv,'hex'));d.setAuthTag(Buffer.from(v.tag,'hex'));return Buffer.concat([d.update(Buffer.from(v.data,'hex')),d.final()]).toString()}

@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert';
+import {openDb,createUser,createOrg,createProject,addAsset,snapshotDna,dnaDiff} from '../src/core.js';
+test('dna diff reproducible',()=>{const db=openDb();const u=createUser(db,'o@test.com','long-password-123','owner');const org=createOrg(db,u,'A');const p=createProject(db,u,org.id,'P');addAsset(db,u,p.id,'contract','0x0000000000000000000000000000000000000001');const a=snapshotDna(db,u,p.id);const b=snapshotDna(db,u,p.id);assert.equal(a.dna_hash,b.dna_hash);addAsset(db,u,p.id,'domain','example.com');snapshotDna(db,u,p.id);assert.deepEqual(dnaDiff(db,u,p.id).added,['domain:example.com'])});

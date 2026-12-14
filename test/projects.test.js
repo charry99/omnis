@@ -1,0 +1,4 @@
+
+import test from 'node:test';import assert from 'node:assert';
+import {openDb,createUser,createOrg,createProject,addAsset,snapshotDna,listProjects} from '../src/core.js';
+test('registry and DNA versioning with ownership',()=>{const db=openDb();const u=createUser(db,'o@test.com','long-password-123','owner');const other=createUser(db,'x@test.com','long-password-123','viewer');const org=createOrg(db,u,'Acme');const p=createProject(db,u,org.id,'My Project','high');addAsset(db,u,p.id,'repo','https://github.com/example/repo');const d1=snapshotDna(db,u,p.id);addAsset(db,u,p.id,'domain','example.com');const d2=snapshotDna(db,u,p.id);assert.equal(d1.version,1);assert.equal(d2.version,2);assert.notEqual(d1.dna_hash,d2.dna_hash);assert.equal(listProjects(db,u).length,1);assert.throws(()=>snapshotDna(db,other,p.id));assert.throws(()=>addAsset(db,u,p.id,'repo','seed phrase here'))});
