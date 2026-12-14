@@ -1,0 +1,2 @@
+# Staging Config
+NODE_ENV=production, PORT, OMNIS_DB or DATABASE_URL, SMTP_HOST, SMTP_FROM, OMNIS_ADMIN_EMAIL/PASSWORD via secret manager.

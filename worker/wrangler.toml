@@ -1,0 +1,7 @@
+name="omnis-api-staging"
+main="index.js"
+compatibility_date="2026-12-14"
+[[d1_databases]]
+binding="omnis_db"
+database_name="omnis-db"
+database_id="9e454802-bd30-418d-9290-ed5fd29a830a"

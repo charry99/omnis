@@ -1,0 +1,14 @@
+const j=(o,s=200)=>Response.json(o,{status:s});
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function init(db){await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT UNIQUE,password_hash TEXT,role TEXT,created_at TEXT)"),db.prepare("CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT,expires_at TEXT)"),db.prepare("CREATE TABLE IF NOT EXISTS orgs(id TEXT PRIMARY KEY,owner_id TEXT,name TEXT)"),db.prepare("CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY,org_id TEXT,owner_id TEXT,name TEXT,criticality TEXT)"),db.prepare("CREATE TABLE IF NOT EXISTS assets(id TEXT PRIMARY KEY,project_id TEXT,kind TEXT,value TEXT)"),db.prepare("CREATE TABLE IF NOT EXISTS audit_log(id INTEGER PRIMARY KEY AUTOINCREMENT,actor_id TEXT,action TEXT,target TEXT,created_at TEXT)")])}
+async function user(req,db){const t=(req.headers.get('authorization')||'').replace('Bearer ','');if(!t)return null;return db.prepare('SELECT u.id,u.email,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?').bind(await hash(t)).first()}
+export default{async fetch(req,env){const db=env.omnis_db;await init(db);const u=new URL(req.url);const b=req.method==='POST'?await req.json().catch(()=>({})):{}; 
+if(u.pathname==='/api/health')return j({service:'OMNIS',status:'ok',staging:true,database:'D1',email:'UNAVAILABLE'});
+if(u.pathname==='/api/auth/register'&&req.method==='POST'){const id=crypto.randomUUID();await db.prepare('INSERT INTO users VALUES(?,?,?,?,?)').bind(id,b.email,await hash(b.password||''),'viewer',new Date().toISOString()).run();return j({id,email:b.email,role:'viewer'},201)}
+if(u.pathname==='/api/auth/login'&&req.method==='POST'){const r=await db.prepare('SELECT * FROM users WHERE email=?').bind(b.email).first();if(!r||r.password_hash!==await hash(b.password||''))return j({error:'invalid_credentials'},401);const t=crypto.randomUUID()+crypto.randomUUID();await db.prepare('INSERT INTO sessions VALUES(?,?,?)').bind(await hash(t),r.id,new Date(Date.now()+864e5).toISOString()).run();return j({token:t,user:{id:r.id,email:r.email,role:r.role}})}
+const me=await user(req,db);if(!me)return j({error:'unauthorized'},401);
+if(u.pathname==='/api/me')return j(me);
+if(u.pathname==='/api/orgs'&&req.method==='POST'){const id=crypto.randomUUID();await db.prepare('INSERT INTO orgs VALUES(?,?,?)').bind(id,me.id,b.name).run();return j({id,name:b.name},201)}
+if(u.pathname==='/api/projects'&&req.method==='POST'){const id=crypto.randomUUID();await db.prepare('INSERT INTO projects VALUES(?,?,?,?,?)').bind(id,b.org_id,me.id,b.name,b.criticality||'medium').run();return j({id,name:b.name},201)}
+if(u.pathname==='/api/projects')return j((await db.prepare('SELECT * FROM projects WHERE owner_id=?').bind(me.id).all()).results);
+return j({error:'not_found'},404)}}
