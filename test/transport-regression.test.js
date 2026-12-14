@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert';import fs from 'node:fs';
+test('production callers use pinned transport no global fetch fallback',()=>{const s=fs.readFileSync('src/core.js','utf8');assert.match(s,/pinnedFetch/);assert.doesNotMatch(s,/fetchImpl=fetch|globalThis\.fetch/);assert.match(s,/scanHttp\(db,user,projectId,target,fetchImpl,lookup\)/);assert.match(s,/web3Read\(db,user,projectId,rpcUrl,address,fetchImpl,lookup\)/)});

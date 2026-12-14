@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert';
+import {openDb,createUser,createOrg,createProject,web3Read} from '../src/core.js';
+test('web3 readonly',async()=>{const db=openDb();const u=createUser(db,'o@test.com','long-password-123','owner');const org=createOrg(db,u,'A');const p=createProject(db,u,org.id,'P');const fake=async()=>new Response(JSON.stringify({result:'0x6000'}),{headers:{'content-type':'application/json'}});const out=await web3Read(db,u,p.id,'https://rpc.example.com','0x0000000000000000000000000000000000000001',fake,async()=>[{address:'93.184.216.34'}]);assert.equal(out.has_code,true);assert.equal(out.signing,'disabled')});
