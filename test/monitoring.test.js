@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert';
+import {openDb,createUser,createOrg,createProject,scheduleMonitoring,monitoringStatus} from '../src/core.js';
+test('monitoring duplicate isolation',()=>{const db=openDb();const u=createUser(db,'a@test.com','long-password-123','owner');const v=createUser(db,'b@test.com','long-password-123','owner');const o=createOrg(db,u,'A');const p=createProject(db,u,o.id,'P');assert.equal(scheduleMonitoring(db,u,p.id,'https://example.com').status,'queued');assert.equal(scheduleMonitoring(db,u,p.id,'https://example.com').duplicate_prevented,true);assert.throws(()=>scheduleMonitoring(db,v,p.id,'https://example.com'));assert.equal(monitoringStatus(db).data_class,'REAL')});

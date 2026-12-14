@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert';
+import {openDb,createUser,createOrg,createProject,addAsset,predictiveRiskReport} from '../src/core.js';
+test('predictive risk separates facts inference',()=>{const db=openDb();const u=createUser(db,'a@test.com','long-password-123','owner');const o=createOrg(db,u,'A');const p1=createProject(db,u,o.id,'P1'),p2=createProject(db,u,o.id,'P2');addAsset(db,u,p1.id,'rpc','x');addAsset(db,u,p2.id,'rpc','x');const r=predictiveRiskReport(db,u);assert.equal(r.probability_claimed,false);assert.equal(r.inferred_consequences.length,2);assert.match(r.model,/no_ml/)});

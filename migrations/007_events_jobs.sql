@@ -1,0 +1,3 @@
+
+CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,project_id TEXT,type TEXT NOT NULL,payload_json TEXT NOT NULL,data_class TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,kind TEXT NOT NULL,payload_json TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'queued',attempts INTEGER NOT NULL DEFAULT 0,run_after TEXT NOT NULL,last_error TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
