@@ -1,0 +1,4 @@
+ALTER TABLE jobs ADD COLUMN lease_owner TEXT;
+ALTER TABLE jobs ADD COLUMN lease_expires_at TEXT;
+ALTER TABLE jobs ADD COLUMN fencing_token INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS circuit_breakers(target TEXT PRIMARY KEY,state TEXT NOT NULL,failures INTEGER NOT NULL DEFAULT 0,opened_at TEXT,updated_at TEXT NOT NULL);
